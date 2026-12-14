@@ -140,3 +140,15 @@ form .primary:focus-visible{outline-color:#45433b}
 #shapes svg{width:27px;height:27px;fill:currentColor;stroke:none}
 .night #pile{filter:drop-shadow(0 0 6px #ffd79677)}
 @media(max-width:360px){#shapes svg{width:21px;height:21px}#shapes{gap:0}}
+[hidden]{display:none!important}
+#jars{max-width:155px;display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#account{box-shadow:0 10px 50px #16122455;padding:26px}
+#account p,#account label,#account summary{font-size:14px;line-height:1.5}
+#account label{display:block;margin:15px 0 9px}
+#account input,#account select{display:block;margin-top:5px;background:white;color:#252537;font:16px DM;width:100%;border:1px solid #998;text-align:left;padding:10px;border-radius:8px}
+#account summary{cursor:pointer;font-weight:bold;margin-top:22px}
+#dismiss{position:absolute;right:20px;top:16px;font-size:23px;border:none;padding:5px 12px}
+#members button{margin-top:9px;overflow-wrap:anywhere;display:block}
+#status{overflow-wrap:anywhere}
+@media(max-width:990px){header{top:11px}main{padding-top:75px}#jars{max-width:107px}nav{gap:6px}}
+@media(max-width:365px){nav button{padding:8px}}

@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Memory Jar</title>
 <link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
+<script defer src="app.js"></script><script defer src="cloud.js"></script>
 <body>
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
 <defs><g id="fold-star">
@@ -42,7 +42,7 @@
 <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0Q13 11 22 12Q13 13 12 24Q11 13 2 12Q11 11 12 0"/></symbol>
 </svg>
 <header>
-<nav><button id="mode" aria-label="Evening Mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><span>Evening Mode</span></button>
+<nav><button id="jars">My jars</button><button id="mode" aria-label="Evening Mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><span>Evening Mode</span></button>
 <button id="empty"><svg><use href="#mini"/></svg>Empty Jar</button></nav></header>
 <main>
 <h1>Memory Jar</h1>
@@ -74,4 +74,24 @@
 <dialog id="reader" aria-label="Random memory"><article class="paper"></article><footer><button id="back">Fold Back In</button><button class="primary" id="another">Pull Another</button></footer></dialog>
 <dialog id="gallery" aria-label="Poured Out Memories"><h2>Poured Out Memories</h2><div id="grid"></div><footer><button id="clear">Clear &amp; Start Fresh</button><button class="primary" id="returnAll">Put All Back in Jar</button></footer></dialog>
 <dialog id="confirmClear" aria-label="Delete every memory?"><h2>Delete every memory?</h2><p>This permanently clears the jar on this browser.</p><footer><button id="cancel" autofocus>Cancel</button><button id="erase" class="primary">Delete all</button></footer></dialog>
+<dialog id="account" aria-label="My jars">
+<button id="dismiss" aria-label="Close">×</button>
+<h2>My jars</h2>
+<p id="status" role="status">Checking cloud access…</p>
+<button id="backup">Download local notes</button><div id="login" hidden>
+<label>Email<input type="email" id="email" autocomplete="email"></label>
+<button id="sendCode" class="primary">Email me a code</button>
+<div id="verify" hidden><label>Sign-in code<input id="code" inputmode="numeric" autocomplete="one-time-code"></label><button id="signin">Sign in</button></div>
+</div>
+<div id="signed" hidden>
+<label>Choose a jar<select id="chooseJar"></select></label>
+<div id="personal" hidden><p>Copy this browser’s notes, including samples, into your private jar. The local copy stays on this device.</p><button id="importNotes">Copy local notes</button><label>Import a Memory Jar backup<input type="file" id="backupFile" accept=".json"></label></div>
+<div id="manage" hidden><p>Friends can read and add memories. Share this site’s address with them and ask them to sign in with the email below.</p>
+<label>Friend’s email<input type="email" id="friend"></label><button id="grant">Grant access</button><div id="members"></div></div>
+<details><summary>Create a shared jar</summary><label>Jar name<input maxlength="45" id="jarName"></label><button id="createJar">Create empty jar</button></details>
+<footer><button id="refresh">Refresh</button><button id="logout">Sign out</button></footer>
+</div>
+</dialog>
 </body></html>
+
+

@@ -172,15 +172,16 @@ async function fly(element,reverse=false,rect,note=current) {
 }
 $('form').onsubmit = async event => {
   event.preventDefault();
-  if(busy) return;
+  if(busy || pending) return;
   if(!input.value.trim()) {
     input.setCustomValidity('Write a memory first.');
     return input.reportValidity();
   }
   const note={text:input.value.trim(),shape,color:sheet.style.getPropertyValue('--color'),createdAt:new Date().toISOString()};
-  if(!save([...notes,note])) return;
+
   busy=true;
   input.readOnly=true;
+  if(!await persistNote(note)){ busy=false; input.readOnly=false; return; }
   if(innerWidth<=760 && !reduced.matches) jar.scrollIntoView({block:'center'});
   await fly(sheet,false,null,note);
   input.value='';
@@ -204,7 +205,7 @@ function fill(card,note) {
   card.replaceChildren(body,stamp);
 }
 async function pull() {
-  if(busy) return;
+  if(busy || pending) return;
   if(!notes.length) return input.focus();
   busy=true;
   const options=notes.filter(note=>note!==current);
@@ -226,7 +227,7 @@ async function pull() {
 }
 jar.onclick=$('#another').onclick=pull;
 async function closeReader() {
-  if(busy) return;
+  if(busy || pending) return;
   busy=true;
   const card=$('#reader article');
   const rect=card.getBoundingClientRect();
@@ -239,7 +240,7 @@ async function closeReader() {
 reader.oncancel=e=>{e.preventDefault();closeReader()};
 $('#back').onclick=closeReader;
 $('#empty').onclick=()=>{
-  if(busy) return;
+  if(busy || pending) return;
   const grid=$('#grid');
   grid.replaceChildren();
   for(const note of [...notes].reverse()){
@@ -249,15 +250,19 @@ $('#empty').onclick=()=>{
     grid.append(card);
   }
   if(!notes.length) grid.textContent='Your jar is empty.';
-  $('#clear').disabled=!notes.length;
+  $('#clear').disabled=!notes.length || !canClear();
   gallery.showModal();
   grid.scrollTop=0;
 };
 $('#returnAll').onclick=()=>gallery.close();
 $('#clear').onclick=()=>confirmClear.showModal();
 $('#cancel').onclick=()=>confirmClear.close();
-$('#erase').onclick=()=>{
-  if(!save([])) return;
+$('#erase').onclick=async()=>{
+  if(busy || pending) return;
+  busy=true;
+  const cleared=await persistNote(null);
+  busy=false;
+  if(!cleared) return;
   confirmClear.close();
   gallery.close();
   draw();
