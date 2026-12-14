@@ -17,12 +17,16 @@
 <h1>Memory Jar</h1>
 <div class="zones">
 <form>
+<span class="ribbon" aria-hidden="true"></span>
+<span class="binding" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+<div id="sheet" class="paper">
 <h2><svg viewBox="0 0 24 24"><path d="m4 16 13-13q1-1 3 1t1 3L8 20l-5 1zM15 5l4 4M4 16l4 4"/></svg>New memory</h2><time id="today"></time>
-<div class="paper" id="sheet">
+
 <textarea aria-label="Your memory" maxlength="500" placeholder="What made you smile today?" required></textarea>
-<small id="length">0 / 500</small></div>
-<div class="colors">Paper color<div id="swatches"></div></div>
-<button class="primary"><svg viewBox="0 0 24 24"><path d="M2 10 22 2l-8 20-4-8zM10 14 22 2"/></svg>Fold &amp; Put in Jar</button>
+<small id="length">0 / 500</small>
+<button class="primary">Fold &amp; Put in Jar</button>
+</div>
+<div id="swatches" role="group" aria-label="Paper color"></div>
 </form>
 <section>
 <button id="jar" aria-label="Pull a random memory">

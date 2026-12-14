@@ -1,6 +1,6 @@
 @font-face{font-family:DM;src:url(dm.woff2)}@font-face{font-family:Caveat;src:url(caveat.woff2)}
 *{box-sizing:border-box}
-header,nav,strong,button,h2,.colors,#swatches,footer,#badge{display:flex;align-items:center;gap:10px}
+header,nav,button,h2,#swatches,footer,#badge{display:flex;align-items:center;gap:10px}
 svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;fill:none}
 button{cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:12px;justify-content:center;font:600 14px DM;color:inherit;padding:11px 17px;transition:background .2s,box-shadow .2s}
 button:hover{background:#bc83521a}
@@ -12,13 +12,9 @@ h2 svg{width:24px;height:24px}
 .paper{position:relative;background:linear-gradient(120deg,#fff4,transparent 46%,#9959160a 49.8%,#fff1 50%,transparent 51%),var(--color);color:#493529;border-radius:9px;box-shadow:0 3px 6px #69360817,inset 0 0 1px #6334;overflow:hidden}
 .paper:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h150v150H0z'/%3E%3C/svg%3E")}
 .paper:after{content:"";position:absolute;bottom:0;right:0;border:13px solid #fff7;border-bottom-color:#0001;border-right-color:#0001;box-shadow:-2px -2px 4px #6431;border-radius:5px 0 0}
-#sheet{padding:16px 20px 34px}
 textarea{display:block;resize:none;width:100%;height:180px;border:0;padding:0;background:repeating-linear-gradient(transparent 0 35px,#65451c26 35px 36px) local;color:inherit;font:25px/36px Caveat}
 textarea::placeholder{color:#67533bd9}
 small{position:absolute;right:31px;bottom:10px;font-size:12px;opacity:.76}
-.colors{margin:24px 0;font-size:14px;font-weight:600;flex-wrap:wrap}
-#swatches button{border-radius:50%;width:31px;height:31px;background:var(--color);color:#513728;padding:0;font-size:17px}
-[aria-pressed=true].swatch{outline:2px solid var(--ink);outline-offset:2px}
 dialog{width:min(92%,480px);max-height:90dvh}
 dialog::backdrop{background:#2c191665;backdrop-filter:blur(6px)}
 article{padding:25px;overflow-wrap:anywhere}
@@ -43,17 +39,12 @@ main{padding:clamp(34px,8vh,110px) 20px 40px;text-align:center}
 h1{font:normal clamp(76px,11vh,116px)/1.05 Caveat;margin:0;color:var(--title);letter-spacing:-.055em;width:fit-content;margin:auto;transform:rotate(-3deg);text-shadow:0 1px 12px #fff7;-webkit-text-stroke:1px}
 .night h1{text-shadow:0 2px 18px #e7ac7d66}
 .zones{display:grid;grid-template-columns:1.12fr 1fr;gap:9%;align-items:center;width:min(890px,86vw);margin:clamp(37px,7vh,100px) auto 0}
-form,dialog{background:var(--panel);color:var(--ink);border:0;padding:29px;border-radius:17px;box-shadow:0 3px 0 #bca992,0 6px 0 var(--panel),0 8px 0 #c2ae96,0 17px 34px #33204638;text-align:left}
-form{position:relative}
-form:before{content:"";position:absolute;top:-12px;left:37%;width:26%;height:26px;transform:rotate(-4deg);background:repeating-linear-gradient(90deg,#fff4 0 5px,transparent 5px 10px),repeating-linear-gradient(#fff4 0 5px,transparent 5px 10px),#94aadddb}
+dialog{background:var(--panel);color:var(--ink);border:0;padding:29px;border-radius:17px;box-shadow:0 3px 0 #bca992,0 6px 0 var(--panel),0 8px 0 #c2ae96,0 17px 34px #33204638;text-align:left}
+
 h2{font-size:21px}
 h2 svg{color:var(--accent);width:21px}
-#today{position:absolute;right:29px;top:34px;margin:0;color:var(--soft)}
-.colors{justify-content:space-between}
 .primary{background:var(--accent);color:var(--panel);border:none}
 .primary:hover{filter:brightness(1.12)}
-form .primary{width:100%;padding:15px;font-size:16px}
-#sheet{background:linear-gradient(#fff6,#fff3),var(--color)}
 section{display:flex;align-items:center;flex-direction:column;min-width:0}
 #jar{width:min(100%,40vh,346px);min-width:min(100%,285px);aspect-ratio:.77;position:relative;background:none;padding:0;border:none;isolation:isolate;transform-origin:50% 95%;transition:translate .25s}
 #jar:hover{translate:0 -4px}
@@ -79,16 +70,64 @@ nav button{padding:9px 13px;font-size:13px}
 #mode{padding:8px}
 h1{font-size:clamp(53px,15vw,74px)}
 .zones{grid-template-columns:100%;gap:38px;width:min(100%,422px);margin-top:32px}
-form,dialog{padding:19px}
-#today{right:18px;top:25px;font-size:12px}
+dialog{padding:19px}
 h2{font-size:18px;margin-bottom:16px}
-#sheet{padding:9px 13px 30px}
 textarea{height:144px;font-size:22px}
-.colors{margin:18px 0;font-size:13px}
-#swatches{gap:8px}
-#swatches button{width:26px;height:26px}
 #jar{width:235px;min-width:0}
 footer button{flex:1;padding:10px 6px}
 }
-@media(max-width:355px){#today{display:none}}
 
+
+/* Linen cover and sewn spine */
+form{
+  --weave:repeating-linear-gradient(90deg,#fff3 0 1px,transparent 1px 3px),repeating-linear-gradient(#34240926 0 1px,transparent 1px 3px);
+  position:relative;isolation:isolate;margin-right:21px;padding:12px 12px 15px 37px;
+  background:var(--weave),linear-gradient(90deg,#848963,#b4b98e 6%,#686942 8%,#a4aa7c 10%,#91966c);
+  border-radius:14px 20px 20px 14px;
+  box-shadow:inset 0 2px 4px #fff9,inset 0 -3px 4px #43442c,0 3px 0 #59583b,0 14px 26px #37231d54;
+}
+.binding{position:absolute;inset:0 auto 0 0;width:33px;display:flex;flex-direction:column;justify-content:space-around;border-right:3px ridge #ede0ae;box-shadow:3px 0 4px #382d2566}
+.binding i{width:36px;height:4px;margin-left:-3px;border-radius:5px;background:linear-gradient(#fffede,#efd39c,#956033);box-shadow:0 2px 3px #382a2088}
+.binding i:after{content:"";display:block;margin:-2px 0 0 auto;width:8px;height:8px;border-radius:50%;background:radial-gradient(at 35% 30%,white,#d5a757 40%,#804b1a 75%);box-shadow:0 1px 2px #372618}
+.ribbon{position:absolute;left:54px;bottom:-34px;width:21px;height:64px;background:var(--weave),linear-gradient(#424523,#909753 65%,#b1ad69);transform:rotate(5deg);clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%)}
+
+/* Circular cutouts repeat evenly along the four edges. */
+#sheet{
+  --cut:radial-gradient(circle at 50% 0,transparent 4px,#000 4.7px);
+  mask:var(--cut) top/17px 100% round,
+    radial-gradient(circle at 50% 100%,transparent 4px,#000 4.7px) bottom/17px 100% round,
+    radial-gradient(circle at 0 50%,transparent 4px,#000 4.7px) left/100% 17px round,
+    radial-gradient(circle at 100% 50%,transparent 4px,#000 4.7px) right/100% 17px round;
+  mask-composite:intersect;
+  background:color-mix(in srgb,var(--color) 29%,#fffaf3);
+  color:#293855;padding:27px 25px 24px;text-align:left;
+}
+#sheet:after{display:none}
+#sheet h2{font-size:20px;gap:7px;margin-bottom:12px}
+#sheet h2 svg{color:inherit}
+#today{position:absolute;right:24px;top:32px;color:#515360;margin:0}
+textarea{color:#3e3941;background:radial-gradient(#795b433d .85px,transparent 1px) 0 0/15px 15px;height:263px;position:relative}
+textarea:focus-visible{outline:2px solid #68704e}
+#length{display:block;position:static;text-align:right;margin:4px 0 17px}
+form .primary{margin:auto;border-radius:9px;width:min(100%,232px);background:#545e40;color:white;padding:13px 6px;font-size:16px}
+form .primary:focus-visible{outline-color:#45433b}
+#swatches{position:absolute;right:-21px;top:16%;height:65%;flex-direction:column;gap:6px}
+#swatches button{position:relative;background:linear-gradient(90deg,#462b152f,transparent 32%),var(--color);color:#303949;border-radius:0 10px 10px 0;border:1px solid #604a292e;width:35px;flex:1;font-size:21px;padding:0;box-shadow:1px 2px 3px #53331742;transition:transform .18s}
+#swatches button:is(:hover,[aria-pressed=true]){transform:translateX(4px)}
+#swatches button:focus-visible{outline:3px solid #2a3457;outline-offset:1px}
+@media(max-width:960px){
+  #today{position:static;margin:-7px 0 9px;font-size:12px}
+  #sheet{padding:22px 17px}
+  textarea{height:225px;font-size:22px}
+}
+@media(max-width:760px){
+  .zones{gap:54px}
+  form{padding:9px 9px 12px 29px}
+  .binding{width:26px}
+  .binding i{width:29px}
+  #swatches button{width:31px}
+  #swatches{height:70%}
+  #sheet h2{font-size:18px}
+  textarea{height:180px}
+  form .primary{font-size:15px;width:min(100%,198px)}
+}
