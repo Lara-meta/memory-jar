@@ -24,13 +24,29 @@ function theme(evening) {
   $('#mode span').textContent = evening ? 'Day Mode' : 'Evening Mode';
   $('#mode path').setAttribute('d', evening ? 'M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2' : 'M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z');
 }
-$('#mode').onclick = () => {
-  const evening = !document.documentElement.classList.contains('night');
-  theme(evening);
-  try { localStorage.setItem('memoryJar.night',String(evening)); } catch {}
-};
+let overrideUntil = 0;
+let themeTimer;
+function syncTheme(manual = false) {
+  const now = new Date();
+  const hour = now.getHours();
+  const next = new Date(now);
+  next.setHours(hour < 7 ? 7 : hour < 19 ? 19 : 31, 0, 0, 0);
+  if (manual) {
+    theme(!document.documentElement.classList.contains('night'));
+    overrideUntil = next.getTime();
+  } else if (overrideUntil !== next.getTime()) {
+    overrideUntil = 0;
+    theme(hour < 7 || hour >= 19);
+  }
+  $('#mode').title = 'Automatic day and night mode · 7 AM / 7 PM local time. Tap to switch temporarily.';
+  clearTimeout(themeTimer);
+  themeTimer = setTimeout(syncTheme, Math.min(60000, next - now));
+}
+$('#mode').onclick = () => syncTheme(true);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) syncTheme(); });
+window.addEventListener('pageshow', () => syncTheme());
+syncTheme();
 try {
-  theme(localStorage.getItem('memoryJar.night') === 'true');
   const stored = localStorage.getItem(key);
   if (stored !== null) notes = JSON.parse(stored);
   else save(['The whole kitchen smelled like cinnamon when I woke up.',
@@ -210,6 +226,3 @@ $('#erase').onclick=()=>{
   draw();
   input.focus();
 };
-
-
-
