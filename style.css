@@ -59,3 +59,52 @@ footer{justify-content:center;margin-top:22px;flex-wrap:wrap}
 @keyframes shake{18%{transform:translate(-8px,-12px) rotate(-7deg)}39%{transform:translate(7px,-6px) rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:translateY(-3px) rotate(2deg)}}
 @media(max-width:760px){.zones{grid-template-columns:100%;max-width:470px;gap:42px}header{padding:14px}strong{font-size:21px;gap:4px}#mode span{display:none}nav{gap:3px}nav button{padding:9px}form,dialog{padding:20px}#jar{max-width:290px}#swatches{gap:7px}#swatches button{width:27px;height:27px}.colors{font-size:13px}footer button{flex:1;padding:11px 7px}#sheet{padding-inline:13px}textarea{font-size:22px;height:144px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Pop stationery */
+:root{--bg:#f1edff;--ink:#241934;--soft:#544968;--accent:#7340e8;--panel:#fffefa;--edge:#241934;--shadow:#281e3d;--grid:#7954d111}
+.night{--bg:#211834;--ink:#faf5ff;--soft:#dfd2fe;--accent:#c9adff;--panel:#372950;--edge:#c1a4ff;--shadow:#10091e;--grid:#d6baff0d}
+body{background:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),radial-gradient(ellipse at 73% 60%,#b4a0ff55,transparent 40%),var(--bg);background-size:36px 36px,36px 36px,auto,auto}
+header{background:var(--panel);border-bottom:2px solid var(--edge);padding-block:16px}
+strong{font:1000 26px DM;letter-spacing:-1.4px}
+strong svg{background:#c3a4ff;border:2px solid #241934;color:#241934;width:38px;height:38px;border-radius:12px;padding:4px;transform:rotate(-8deg)}
+button{border:2px solid var(--edge);border-radius:30px;font-weight:800}
+#empty{box-shadow:2px 2px var(--shadow)}
+h1{font:1000 clamp(46px,6.1vw,90px)/1 DM;letter-spacing:-.06em;word-spacing:.06em}
+em{display:inline-block;position:relative;font-style:normal;transform:rotate(-3deg)}
+em:after{content:"";position:absolute;left:3%;right:0;bottom:-4%;height:10%;background:#ff86c8;clip-path:polygon(0 50%,40% 0,100% 28%,96% 92%,36% 66%,2% 100%)}
+main>p{margin-top:21px;font-size:18px;font-weight:500}
+.zones{max-width:948px}
+form,dialog{position:relative;border:2.5px solid var(--edge);box-shadow:6px 7px 0 var(--shadow)}
+dialog{position:fixed}
+.flower{position:absolute;right:-27px;top:-36px;width:95px;height:95px;transform:rotate(16deg);filter:drop-shadow(2px 3px 0 #251733)}
+h2{font-weight:950;letter-spacing:-1px;font-size:26px}
+h2 svg{stroke-width:2.2}
+.paper{border:2px solid #281e3d;border-radius:14px}
+textarea{font-size:27px}
+.colors{font-weight:800}
+#swatches button{border:1.8px solid #281e3d;width:32px;height:32px}
+[aria-pressed=true].swatch{outline-color:var(--accent)}
+.primary,#badge{background:#d1ff60;color:#241934;border:2px solid #241934;box-shadow:3px 4px #241934;font-weight:900}
+.primary:hover{background:#bcf236;transform:translateY(-2px)}
+.primary:active{transform:translate(2px,3px);box-shadow:1px 1px #241934}
+form .primary{font-size:17px}
+#badge{background:#fffefa;transform:rotate(-3deg);padding:9px 20px;box-shadow:3px 3px #241934}
+#badge svg{color:#7544e8}
+#hint{color:var(--ink);font-size:23px;margin-top:13px}
+#jar:before{background:#9272db47;filter:none;inset:92% 0 -1%;border-radius:50%}
+.night .glass{filter:drop-shadow(0 0 14px #b995ff59)}
+.night #clear{color:#ffacca}
+@media(max-width:760px){
+strong{font-size:20px;letter-spacing:-1px;gap:7px}
+strong svg{width:31px;height:31px}
+header{padding:13px 10px}
+nav button{font-size:13px;gap:5px;padding:9px}
+h1{font-size:clamp(32px,9.2vw,56px)}
+main>p{font-size:15px}
+.zones{margin-top:40px}
+.flower{right:-3px;top:-28px;width:74px;height:74px}
+#swatches button{width:26px;height:26px}
+textarea{font-size:22px}
+h2{font-size:22px}
+#jar{width:84%}
+}
+

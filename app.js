@@ -72,7 +72,7 @@ function draw() {
   }
   const n = notes.length;
   $('#badge span').textContent = n + (n===1 ? ' memory' : ' memories') + ' inside';
-  $('#hint').textContent = n ? 'Tap the jar to pull a memory' : 'Ready for your first memory';
+  $('#hint').textContent = n ? 'Tap to pull a memory ↗' : 'Ready for your first memory';
   $('#pile').replaceChildren();
   const step = Math.min(39, 171/Math.max(1,Math.ceil(n/3)-1));
   order.forEach((note,i)=>{
@@ -83,7 +83,7 @@ function draw() {
     const g = document.createElementNS('http://www.w3.org/2000/svg','g');
     g.setAttribute('transform',`translate(${x} ${y}) rotate(${angle})`);
     g.setAttribute('fill',note.color);
-    g.innerHTML = '<rect x="-57" y="-29" width="114" height="58" rx="4" stroke="#754421" stroke-opacity=".2"/><path d="M-57-27L0 15 57-27V27H-57" fill="#633512" opacity=".09"/><path d="M-57 28L0-8 57 28" stroke="#94592c" stroke-opacity=".24"/><path d="M-57-28L0 14 57-28" stroke="#99552b" stroke-opacity=".32"/><path d="M-56-28L0 11 56-28" fill="white" opacity=".18"/>';
+    g.innerHTML = '<rect x="-57" y="-29" width="114" height="58" rx="4" stroke="#281c40" stroke-width="2.5"/><path d="M-57-27L0 15 57-27V27H-57" fill="#633512" opacity=".09"/><path d="M-57 28L0-8 57 28" stroke="#281c40" stroke-width="1.5"/><path d="M-57-28L0 14 57-28" stroke="#281c40" stroke-width="2"/><path d="M-56-28L0 11 56-28" fill="white" opacity=".18"/>';
     g.style.filter='drop-shadow(0 3px 3px #57271640)';
     if(note===current && reader.open) g.style.visibility='hidden';
     $('#pile').append(g);
