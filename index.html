@@ -10,16 +10,14 @@
 <symbol id="mini" viewBox="0 0 24 24"><path d="M5 3h14v3H5zM7 6v2q-3 1-3 5v6q0 3 3 3h10q3 0 3-3v-6q0-4-3-5V6"/><path fill="currentColor" d="M12 18c-9-6-2-9 0-5 2-4 9-1 0 5Z"/></symbol>
 <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0Q13 11 22 12Q13 13 12 24Q11 13 2 12Q11 11 12 0"/></symbol>
 </svg>
-<header><strong><svg><use href="#mini"/></svg>Memory Jar</strong>
+<header>
 <nav><button id="mode" aria-label="Evening Mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><span>Evening Mode</span></button>
 <button id="empty"><svg><use href="#mini"/></svg>Empty Jar</button></nav></header>
 <main>
-<h1>Tiny wins, <em>big feels.</em></h1>
-<p>Save the moments you’ll want to replay.</p>
+<h1>Memory Jar</h1>
 <div class="zones">
 <form>
-<svg class="flower" viewBox="-52 -52 104 104" aria-hidden="true"><g fill="#ff96d2" stroke="#241832" stroke-width="2.5"><path d="M-13-29C-11-53 16-50 14-29C32-47 50-24 29-13C53-12 50 17 29 14C46 31 24 49 13 29C11 53-16 50-14 29C-32 47-50 24-29 13C-53 12-50-17-29-14C-46-31-24-49-13-29Z"/><circle r="21" fill="#ffed75"/><path d="M-6-8v6M6-8v6M-10 4Q0 16 10 4" fill="none" stroke-width="3"/></g></svg>
-<h2><svg viewBox="0 0 24 24"><path d="m4 16 13-13q1-1 3 1t1 3L8 20l-5 1zM15 5l4 4M4 16l4 4"/></svg>New memory</h2>
+<h2><svg viewBox="0 0 24 24"><path d="m4 16 13-13q1-1 3 1t1 3L8 20l-5 1zM15 5l4 4M4 16l4 4"/></svg>New memory</h2><time id="today"></time>
 <div class="paper" id="sheet">
 <textarea aria-label="Your memory" maxlength="500" placeholder="What made you smile today?" required></textarea>
 <small id="length">0 / 500</small></div>
@@ -28,37 +26,12 @@
 </form>
 <section>
 <button id="jar" aria-label="Pull a random memory">
-<svg class="glass" viewBox="0 0 340 400" aria-hidden="true">
-<defs>
-<linearGradient id="body"><stop stop-color="#6850ae" stop-opacity=".48"/><stop offset=".04" stop-color="white" stop-opacity=".7"/><stop offset=".11" stop-color="#a0ebff" stop-opacity=".25"/><stop offset=".27" stop-color="white" stop-opacity=".37"/><stop offset=".6" stop-color="white" stop-opacity=".08"/><stop offset=".91" stop-color="#7191fa" stop-opacity=".18"/><stop offset=".96" stop-color="white" stop-opacity=".6"/><stop offset="1" stop-color="#9964fc" stop-opacity=".5"/></linearGradient>
-<linearGradient id="metal"><stop stop-color="#9061e9"/><stop offset=".2" stop-color="#d1bdff"/><stop offset=".68" stop-color="#b48cff"/><stop offset="1" stop-color="#8752ff"/></linearGradient>
-<pattern id="ribs" width="5" height="32" patternUnits="userSpaceOnUse"><path d="M1 0v32" stroke="#421998" opacity=".42"/><path d="M3 0v32" stroke="white" opacity=".46"/></pattern>
-<path id="outline" d="M65 48H275V79C275 102 317 95 317 149V341Q317 383 278 387Q170 396 62 387Q23 383 23 341V149C23 95 65 102 65 79Z"/>
-<clipPath id="clip"><rect x="34" y="112" width="272" height="263" rx="35"/></clipPath>
-</defs>
-<use href="#outline" fill="url(#body)" stroke="#281c40" stroke-width="3.6"/>
-<use href="#outline" transform="translate(6 6) scale(.965 .96)" fill="none" stroke="white" stroke-width="4" opacity=".65"/>
-<ellipse cx="170" cy="363" rx="133" ry="17" fill="#8363ce" opacity=".16"/>
+<span id="lid"></span>
+<svg class="glass" viewBox="0 0 340 400" aria-hidden="true" preserveAspectRatio="none">
+<defs><linearGradient id="fold" x2="25%" y2="100%"><stop stop-color="white" stop-opacity=".58"/><stop offset=".55" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#76364d" stop-opacity=".15"/></linearGradient><clipPath id="clip"><rect x="22" y="95" width="296" height="272" rx="39"/></clipPath></defs>
 <g clip-path="url(#clip)" id="pile"></g>
-<g fill="none" stroke="white" stroke-linecap="round">
-<path d="M43 194v-46q0-22 21-32M44 214v12M296 156v145" stroke-width="8" opacity=".8"/>
-<path d="M39 354Q42 379 81 380H245M287 122l5 7" stroke-width="4"/>
-</g>
-<path d="M64 69Q170 76 276 69" stroke="#281c40" stroke-width="3"/>
-<g transform="translate(170 178) rotate(-12)" stroke="#271937" stroke-width="3">
-<path d="M-11-26Q0-73 12-26L43-23Q59-21 43-7L25 9L31 37Q34 53 17 43L0 31L-25 45Q-39 50-34 33L-26 8L-48-13Q-60-26-41-26Z" fill="#d5ff68" paint-order="stroke" stroke="white" stroke-width="12" />
-<path d="M-11-26Q0-73 12-26L43-23Q59-21 43-7L25 9L31 37Q34 53 17 43L0 31L-25 45Q-39 50-34 33L-26 8L-48-13Q-60-26-41-26Z" fill="#d5ff68"/>
-<path d="M-10-9v9M8-9v9M-13 8Q-1 21 12 8" stroke-width="4"/></g>
-<g transform="translate(284 83) rotate(14) scale(3)" stroke="#241832" stroke-width="1"><path fill="#ff80c6" d="M0 3H3V0H8V3H11V0H16V3H19V9H16V12H13V15H10V18H9V15H6V12H3V9H0Z"/><path stroke="white" d="M3 6H6V4"/></g>
-<g id="lid" stroke-width="2.5" fill="url(#metal)" stroke="#281c40">
-<rect x="52" y="12" width="236" height="43" rx="10"/>
-<rect x="53" y="19" width="234" height="30" fill="url(#ribs)"/>
-<rect x="49" y="47" width="242" height="10" rx="5"/>
-<path d="M63 15H275M55 50H284" stroke="#f6ebff" stroke-width="2"/>
-</g>
-<g color="#422471"><use href="#star" x="69" y="133" width="30" height="38"/><use href="#star" x="95" y="116" width="14" height="19"/><use href="#star" x="247" y="188" width="24" height="31"/><use href="#star" x="82" y="218" width="15" height="21"/></g>
-<path d="M30 22L18 4M22 40L-1 33M28 58L10 65" stroke="currentColor" stroke-width="5"/>
-</svg></button>
+<g class="lights" fill="#fffad6"><circle cx="116" cy="149" r="3"/><circle cx="209" cy="208" r="2"/><circle cx="77" cy="249" r="3"/><circle cx="256" cy="250" r="3"/><circle cx="160" cy="230" r="2"/></g>
+</svg><span class="crystal"></span></button>
 <div id="badge"><svg><use href="#mini"/></svg><span aria-live="polite"></span></div>
 <p id="hint">Tap the jar to pull a memory</p>
 </section></div>
@@ -67,4 +40,5 @@
 <dialog id="gallery" aria-label="Poured Out Memories"><h2>Poured Out Memories</h2><div id="grid"></div><footer><button id="clear">Clear &amp; Start Fresh</button><button class="primary" id="returnAll">Put All Back in Jar</button></footer></dialog>
 <dialog id="confirmClear" aria-label="Delete every memory?"><h2>Delete every memory?</h2><p>This permanently clears the jar on this browser.</p><footer><button id="cancel" autofocus>Cancel</button><button id="erase" class="primary">Delete all</button></footer></dialog>
 </body></html>
+
 

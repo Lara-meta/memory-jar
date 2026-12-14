@@ -29,6 +29,7 @@ let themeTimer;
 function syncTheme(manual = false) {
   const now = new Date();
   const hour = now.getHours();
+  $('#today').textContent=now.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
   const next = new Date(now);
   next.setHours(hour < 7 ? 7 : hour < 19 ? 19 : 31, 0, 0, 0);
   if (manual) {
@@ -88,18 +89,18 @@ function draw() {
   }
   const n = notes.length;
   $('#badge span').textContent = n + (n===1 ? ' memory' : ' memories') + ' inside';
-  $('#hint').textContent = n ? 'Tap to pull a memory ↗' : 'Ready for your first memory';
+  $('#hint').textContent = n ? 'Tap the jar to read one' : 'Ready for your first memory';
   $('#pile').replaceChildren();
-  const step = Math.min(39, 171/Math.max(1,Math.ceil(n/3)-1));
+  const step = Math.min(39, 143/Math.max(1,Math.ceil(n/3)-1));
   order.forEach((note,i)=>{
     const row = Math.floor(i/3);
-    const x = n===1 ? 170 : [98,242,170][i%3]+Math.random()*12-6;
-    const y = 337-row*step-(i%3===2 ? 34 : 0)-Math.random()*9;
-    const angle = [-17,16,-9][i%3]+Math.random()*20-10;
+    const x = n===1 ? 170 : [111,229,170][i%3]+Math.random()*12-6;
+    const y = 329-row*step-(i%3===2 ? 24 : 0)-Math.random()*9;
+    const angle = [-14,13,-14][i%3]+Math.random()*20-10;
     const g = document.createElementNS('http://www.w3.org/2000/svg','g');
-    g.setAttribute('transform',`translate(${x} ${y}) rotate(${angle})`);
+    g.setAttribute('transform',`translate(${x} ${y}) rotate(${angle}) scale(1.15 1.08)`);
     g.setAttribute('fill',note.color);
-    g.innerHTML = '<rect x="-57" y="-29" width="114" height="58" rx="4" stroke="#281c40" stroke-width="2.5"/><path d="M-57-27L0 15 57-27V27H-57" fill="#633512" opacity=".09"/><path d="M-57 28L0-8 57 28" stroke="#281c40" stroke-width="1.5"/><path d="M-57-28L0 14 57-28" stroke="#281c40" stroke-width="2"/><path d="M-56-28L0 11 56-28" fill="white" opacity=".18"/>';
+    g.innerHTML = '<rect x="-57" y="-29" width="114" height="58" rx="4" stroke="#775448" stroke-opacity=".22" stroke-width="2.5"/><path d="M-57-27L0 15 57-27V27H-57" fill="#633512" opacity=".09"/><path d="M-57 28L0-8 57 28" stroke="#775448" stroke-opacity=".22" stroke-width="1.5"/><path d="M-57-28L0 14 57-28" stroke="#775448" stroke-opacity=".22" stroke-width="2"/><path d="M-56-28L0 11 56-28" fill="url(#fold)"/>';
     g.style.filter='drop-shadow(0 3px 3px #57271640)';
     if(note===current && reader.open) g.style.visibility='hidden';
     $('#pile').append(g);
@@ -226,3 +227,4 @@ $('#erase').onclick=()=>{
   draw();
   input.focus();
 };
+

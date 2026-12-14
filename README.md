@@ -2,6 +2,8 @@
 
 ![Memory Jar in daylight mode](preview.png)
 
+![Memory Jar after dark](evening-preview.png)
+
 Open index.html in Chrome or serve this directory from a static web server. No build or dependencies are needed.
 
 Choose a paper color, write a moment, and fold it into the jar. Select the jar to read a random memory. Escape returns it. Empty Jar shows the full collection, newest first. Permanent deletion requires confirmation.
