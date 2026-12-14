@@ -1,12 +1,18 @@
 # Memory Jar
 
+Memory Jar is a small, fun project for saving the little moments you might otherwise forget. Maybe it’s a joke from a friend, a tiny win, or a song you heard on the way home.
+
+Write a note, fold it into a lucky star, heart, scroll, or paper slip, and drop it into the jar. Whenever you feel like revisiting a memory, tap the jar and let it surprise you.
+
 ![Memory Jar in daylight mode](preview.png)
 
 ![Memory Jar after dark](evening-preview.png)
 
-Open index.html in Chrome or serve this directory from a static web server. No build or dependencies are needed.
+## Try it out
 
-Choose a fold (lucky star, heart, scroll or slip) and a paper color, write a moment, and fold it into the jar. Select the jar to read a random memory. Escape returns it. Empty Jar shows the full collection, newest first. Permanent deletion requires confirmation.
+Open `index.html` in Chrome or serve this directory from a static web server. No build or installation is needed.
+
+Press **Esc** to put a memory back. **Empty Jar** shows the full collection, newest first. Permanent deletion requires confirmation.
 
 Day mode starts at 7 AM and evening mode at 7 PM using your device’s local clock. The toggle overrides the schedule until the next switch or page reload.
 
