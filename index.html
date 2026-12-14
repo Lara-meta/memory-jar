@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory Jar</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+<body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<symbol id="mini" viewBox="0 0 24 24"><path d="M5 3h14v3H5zM7 6v2q-3 1-3 5v6q0 3 3 3h10q3 0 3-3v-6q0-4-3-5V6"/><path fill="currentColor" d="M12 18c-9-6-2-9 0-5 2-4 9-1 0 5Z"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0Q13 11 22 12Q13 13 12 24Q11 13 2 12Q11 11 12 0"/></symbol>
+</svg>
+<header><strong><svg><use href="#mini"/></svg>Memory Jar</strong>
+<nav><button id="mode" aria-label="Evening Mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><span>Evening Mode</span></button>
+<button id="empty"><svg><use href="#mini"/></svg>Empty Jar</button></nav></header>
+<main>
+<h1>Keep the <em>little things.</em></h1>
+<p>Write down a happy moment and save it for a rainy day.</p>
+<div class="zones">
+<form>
+<h2><svg viewBox="0 0 24 24"><path d="m4 16 13-13q1-1 3 1t1 3L8 20l-5 1zM15 5l4 4M4 16l4 4"/></svg>New memory</h2>
+<div class="paper" id="sheet">
+<textarea aria-label="Your memory" maxlength="500" placeholder="What made you smile today?" required></textarea>
+<small id="length">0 / 500</small></div>
+<div class="colors">Paper color<div id="swatches"></div></div>
+<button class="primary"><svg viewBox="0 0 24 24"><path d="M2 10 22 2l-8 20-4-8zM10 14 22 2"/></svg>Fold &amp; Put in Jar</button>
+</form>
+<section>
+<button id="jar" aria-label="Pull a random memory">
+<svg class="glass" viewBox="0 0 340 400" aria-hidden="true">
+<defs>
+<linearGradient id="body"><stop stop-color="#97774b" stop-opacity=".48"/><stop offset=".04" stop-color="white" stop-opacity=".7"/><stop offset=".11" stop-color="#dfc499" stop-opacity=".25"/><stop offset=".27" stop-color="white" stop-opacity=".37"/><stop offset=".6" stop-color="white" stop-opacity=".08"/><stop offset=".91" stop-color="#ad8650" stop-opacity=".18"/><stop offset=".96" stop-color="white" stop-opacity=".6"/><stop offset="1" stop-color="#96744a" stop-opacity=".5"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#956031"/><stop offset=".06" stop-color="#cd914a"/><stop offset=".21" stop-color="#ffe3a2"/><stop offset=".4" stop-color="#daa35a"/><stop offset=".72" stop-color="#f1c77d"/><stop offset=".94" stop-color="#ac6f32"/><stop offset="1" stop-color="#eab763"/></linearGradient>
+<pattern id="ribs" width="5" height="32" patternUnits="userSpaceOnUse"><path d="M1 0v32" stroke="#7a4326" opacity=".42"/><path d="M3 0v32" stroke="white" opacity=".46"/></pattern>
+<path id="outline" d="M65 48H275V79C275 102 317 95 317 149V341Q317 383 278 387Q170 396 62 387Q23 383 23 341V149C23 95 65 102 65 79Z"/>
+<clipPath id="clip"><rect x="34" y="112" width="272" height="263" rx="35"/></clipPath>
+</defs>
+<use href="#outline" fill="url(#body)" stroke="#bc9760" stroke-opacity=".65" stroke-width="2"/>
+<use href="#outline" transform="translate(6 6) scale(.965 .96)" fill="none" stroke="white" stroke-width="4" opacity=".65"/>
+<ellipse cx="170" cy="363" rx="133" ry="17" fill="#a88657" opacity=".16"/>
+<g clip-path="url(#clip)" id="pile"></g>
+<g fill="none" stroke="white" stroke-linecap="round">
+<path d="M43 194v-46q0-22 21-32M44 214v12M296 156v145" stroke-width="8" opacity=".8"/>
+<path d="M39 354Q42 379 81 380H245M287 122l5 7" stroke-width="4"/>
+</g>
+<g stroke="#a5703c" stroke-width="1.6" fill="url(#metal)">
+<rect x="57" y="55" width="226" height="13" rx="6" opacity=".52"/>
+<path d="M62 72Q168 89 279 71M62 77Q173 94 279 76" fill="none" stroke="#bb834d" stroke-width="4"/>
+</g>
+<g transform="rotate(12 230 90)">
+<rect x="205" y="105" width="53" height="62" rx="6" fill="#fff1cb" stroke="#d1a264"/>
+<circle cx="231" cy="114" r="3" fill="#946338"/>
+<path d="M231 154C193 127 224 117 231 133C239 117 269 127 231 154" fill="#b85256"/>
+<path d="M230 78L231 114M230 78Q183 32 189 69Q191 85 230 78Q272 31 274 62Q275 78 230 78Q211 85 197 111M230 78Q258 82 268 106" stroke="#ae7236" stroke-width="3.6" fill="none"/>
+</g>
+<g id="lid" fill="url(#metal)" stroke="#a06a33">
+<rect x="52" y="12" width="236" height="43" rx="10"/>
+<rect x="53" y="19" width="234" height="30" fill="url(#ribs)"/>
+<rect x="49" y="47" width="242" height="10" rx="5"/>
+<path d="M63 15H275M55 50H284" stroke="#fff3c6" stroke-width="2"/>
+</g>
+<g color="#db9e43"><use href="#star" x="86" y="146" width="24" height="29"/><use href="#star" x="116" y="131" width="13" height="13"/><use href="#star" x="250" y="196" width="16" height="19"/><use href="#star" x="139" y="202" width="14" height="18"/><circle fill="currentColor" cx="107" cy="192" r="3"/></g>
+</svg></button>
+<div id="badge"><svg><use href="#mini"/></svg><span aria-live="polite"></span></div>
+<p id="hint">Tap the jar to pull a memory</p>
+</section></div>
+</main>
+<dialog id="reader" aria-label="Random memory"><article class="paper"></article><footer><button id="back">Fold Back In</button><button class="primary" id="another">Pull Another</button></footer></dialog>
+<dialog id="gallery" aria-label="Poured Out Memories"><h2>Poured Out Memories</h2><div id="grid"></div><footer><button id="clear">Clear &amp; Start Fresh</button><button class="primary" id="returnAll">Put All Back in Jar</button></footer></dialog>
+<dialog id="confirmClear" aria-label="Delete every memory?"><h2>Delete every memory?</h2><p>This permanently clears the jar on this browser.</p><footer><button id="cancel" autofocus>Cancel</button><button id="erase" class="primary">Delete all</button></footer></dialog>
+</body></html>
+
