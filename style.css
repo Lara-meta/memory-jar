@@ -131,3 +131,12 @@ form .primary:focus-visible{outline-color:#45433b}
   textarea{height:180px}
   form .primary{font-size:15px;width:min(100%,198px)}
 }
+.options,#shapes{display:flex;align-items:center;gap:4px}
+.options{justify-content:space-between;margin:4px 0 12px}
+.options #length{margin:0;white-space:nowrap}
+#shapes button{padding:3px;border-radius:8px;border:1px solid transparent}
+#shapes button[aria-pressed=true]{background:#545e40;color:white}
+#shapes button:focus-visible{outline:2px solid #545e40;outline-offset:1px}
+#shapes svg{width:27px;height:27px;fill:currentColor;stroke:none}
+.night #pile{filter:drop-shadow(0 0 6px #ffd79677)}
+@media(max-width:360px){#shapes svg{width:21px;height:21px}#shapes{gap:0}}

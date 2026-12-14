@@ -81,6 +81,27 @@ input.oninput = () => {
   $('#length').textContent = input.value.length + ' / 500';
 };
 
+
+const shapes = {star:'Lucky star',heart:'Paper heart',scroll:'Tied scroll',slip:'Folded slip'};
+let shape='star';
+function folded(note) {
+  const kind = Object.hasOwn(shapes,note.shape) ? note.shape : 'star';
+  return '<use href="#fold-'+kind+'"/>';
+}
+for (const [kind,label] of Object.entries(shapes)) {
+  const button=document.createElement('button');
+  button.type='button';
+  button.title=label;
+  button.setAttribute('aria-label',label);
+  button.setAttribute('aria-pressed',kind===shape);
+  button.innerHTML='<svg aria-hidden="true" viewBox="-60 -60 120 120">'+folded({shape:kind})+'</svg>';
+  button.onclick=()=>{
+    shape=kind;
+    for(const item of $('#shapes').children) item.setAttribute('aria-pressed',item===button);
+  };
+  $('#shapes').append(button);
+}
+
 function draw() {
   const order = [...notes];
   for(let i=order.length-1;i>0;i--) {
@@ -94,13 +115,13 @@ function draw() {
   const step = Math.min(39, 143/Math.max(1,Math.ceil(n/3)-1));
   order.forEach((note,i)=>{
     const row = Math.floor(i/3);
-    const x = n===1 ? 170 : [111,229,170][i%3]+Math.random()*12-6;
-    const y = 329-row*step-(i%3===2 ? 24 : 0)-Math.random()*9;
+    const x = n===1 ? 170 : [103,237,170][i%3]+Math.random()*9-4;
+    const y = 316-row*step-(i%3===2 ? 32 : 0)-Math.random()*6;
     const angle = [-14,13,-14][i%3]+Math.random()*20-10;
     const g = document.createElementNS('http://www.w3.org/2000/svg','g');
-    g.setAttribute('transform',`translate(${x} ${y}) rotate(${angle}) scale(1.15 1.08)`);
+    g.setAttribute('transform',`translate(${x} ${y}) rotate(${angle}) scale(1 .89)`);
     g.setAttribute('fill',note.color);
-    g.innerHTML = '<rect x="-57" y="-29" width="114" height="58" rx="4" stroke="#775448" stroke-opacity=".22" stroke-width="2.5"/><path d="M-57-27L0 15 57-27V27H-57" fill="#633512" opacity=".09"/><path d="M-57 28L0-8 57 28" stroke="#775448" stroke-opacity=".22" stroke-width="1.5"/><path d="M-57-28L0 14 57-28" stroke="#775448" stroke-opacity=".22" stroke-width="2"/><path d="M-56-28L0 11 56-28" fill="url(#fold)"/>';
+    g.innerHTML = folded(note);
     g.style.filter='drop-shadow(0 3px 3px #57271640)';
     if(note===current && reader.open) g.style.visibility='hidden';
     $('#pile').append(g);
@@ -108,7 +129,7 @@ function draw() {
 }
 draw();
 
-async function fly(element,reverse=false,rect) {
+async function fly(element,reverse=false,rect,note=current) {
   if(reduced.matches) return;
   const a=rect || element.getBoundingClientRect(), b=jar.getBoundingClientRect();
   const ghost=element.cloneNode(true);
@@ -119,6 +140,14 @@ async function fly(element,reverse=false,rect) {
   document.body.append(ghost);
   const dx=b.left+b.width/2-a.left-a.width/2;
   const dy=b.top-a.top-a.height/2;
+  const piece=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  piece.setAttribute('viewBox','-60 -60 120 120');
+  piece.style.cssText='position:fixed;pointer-events:none;z-index:11;stroke:none;filter:drop-shadow(0 4px 4px #51213945)';
+  piece.style.fill=note.color;
+  piece.innerHTML=folded(note);
+  const size=b.width*.35;
+  Object.assign(piece.style,{width:size+'px',height:size+'px',left:(a.left+a.width/2-size/2)+'px',top:(a.top+a.height/2-size/2)+'px'});
+  document.body.append(piece);
   const slip=' scale('+b.width*.32/a.width+','+b.width*.16/a.height+')';
   const frames=[
     {transform:'none'},
@@ -129,7 +158,14 @@ async function fly(element,reverse=false,rect) {
   ];
   element.style.visibility='hidden';
   jar.classList.add('open');
-  await ghost.animate(reverse ? frames.reverse() : frames,{duration:930,easing:'ease-in-out'}).finished;
+  const foldedFrames=frames.map((frame,i)=>({
+    transform:frame.transform.replace(slip,''),
+    opacity:i<2?0:1
+  }));
+  frames.forEach((frame,i)=>frame.opacity=i<2?1:0);
+  const timing={duration:930,easing:'ease-in-out',direction:reverse?'reverse':'normal'};
+  await Promise.all([piece.animate(foldedFrames,timing).finished,ghost.animate(frames,timing).finished]);
+  piece.remove();
   ghost.remove();
   element.style.visibility='';
   jar.classList.remove('open');
@@ -141,12 +177,12 @@ $('form').onsubmit = async event => {
     input.setCustomValidity('Write a memory first.');
     return input.reportValidity();
   }
-  const note={text:input.value.trim(),color:sheet.style.getPropertyValue('--color'),createdAt:new Date().toISOString()};
+  const note={text:input.value.trim(),shape,color:sheet.style.getPropertyValue('--color'),createdAt:new Date().toISOString()};
   if(!save([...notes,note])) return;
   busy=true;
   input.readOnly=true;
   if(innerWidth<=760 && !reduced.matches) jar.scrollIntoView({block:'center'});
-  await fly(sheet);
+  await fly(sheet,false,null,note);
   input.value='';
   input.oninput();
   input.readOnly=false;
@@ -227,4 +263,3 @@ $('#erase').onclick=()=>{
   draw();
   input.focus();
 };
-

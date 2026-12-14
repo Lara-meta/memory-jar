@@ -7,7 +7,38 @@
 <script defer src="app.js"></script>
 <body>
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
-<symbol id="mini" viewBox="0 0 24 24"><path d="M5 3h14v3H5zM7 6v2q-3 1-3 5v6q0 3 3 3h10q3 0 3-3v-6q0-4-3-5V6"/><path fill="currentColor" d="M12 18c-9-6-2-9 0-5 2-4 9-1 0 5Z"/></symbol>
+<defs><g id="fold-star">
+ <path d="M0-49 16-22 49-15 27 8 30 40 0 27-30 40-27 8-49-15-16-22Z"/>
+ <path d="M0-49 16-22 0 0-16-22Z" fill="#fff" opacity=".24"/>
+ <path d="M0 0 16-22 49-15ZM0 0-49-15-16-22ZM0 0-30 40-27 8Z" fill="white" opacity=".4"/>
+ <path d="M0 0 49-15 27 8 30 40ZM0 0 0 27-30 40ZM0 0-49-15-27 8Z" fill="#733644" opacity=".16"/>
+ <path d="M0 0 27 8 30 40ZM0 0 0 27 30 40Z" fill="#663023" opacity=".12"/>
+ <path d="M0-49V0L49-15M0 0-30 40M0 0 30 40M0 0-49-15" stroke="#fff" stroke-opacity=".65" fill="none"/>
+ <path d="M0-47V0L49-15M0 0-30 40M0 0 30 40M0 0-49-15" transform="translate(1 1)" fill="none" stroke="#63322d" stroke-opacity=".19"/>
+</g>
+<g id="fold-heart">
+ <path d="M0-22 14-38H34L47-25V-5L0 42-47-5V-25L-34-38H-14Z"/>
+ <path d="M0-22 14-38H34L47-25 0 0Z" fill="#fff7"/>
+ <path d="M-47-5 0 0 47-5 0 42Z" fill="#7f41452a"/>
+ <path d="M0-22V42L-47-5V-25L-34-38H-14Z" fill="#fff4"/>
+ <path d="M0-22V42" stroke="#80463466"/>
+</g>
+<g id="fold-slip">
+ <rect x="-55" y="-24" width="110" height="53" rx="3"/>
+ <path d="M-55 16H55V28H-55Z" fill="#62393840"/>
+ <path d="M-54 22H53" stroke="#fff9" stroke-width="2"/>
+ <path d="M-55-24H55V16H-55Z" fill="#fff3"/>
+ <path d="M-44-15H44M-44-5H44M-44 5H44" stroke="#54455455"/>
+</g>
+<g id="fold-scroll">
+ <rect x="-48" y="-24" width="98" height="48" rx="10"/>
+ <rect x="-48" y="-24" width="98" height="48" rx="10" fill="url(#roll)"/>
+ <ellipse cx="-44" rx="11" ry="23" stroke="#572f3266"/>
+ <path d="M-44 0C-44-17-52 2-45 10S-36-14-44-15-54 21-44 20" fill="none" stroke="#70443788" stroke-width="2"/>
+ <path d="M2 24V-22C-23-53-35-21 2-22C30-55 36-20 2-22L22 3M2-22-14 6" stroke="#fff4d8" stroke-width="3" fill="none"/>
+</g>
+<linearGradient id="roll" x2="0" y2="1"><stop stop-color="#fff9"/><stop offset=".5" stop-color="#fff1"/><stop offset="1" stop-color="#49233466"/></linearGradient>
+</defs><symbol id="mini" viewBox="0 0 24 24"><path d="M5 3h14v3H5zM7 6v2q-3 1-3 5v6q0 3 3 3h10q3 0 3-3v-6q0-4-3-5V6"/><path fill="currentColor" d="M12 18c-9-6-2-9 0-5 2-4 9-1 0 5Z"/></symbol>
 <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0Q13 11 22 12Q13 13 12 24Q11 13 2 12Q11 11 12 0"/></symbol>
 </svg>
 <header>
@@ -23,7 +54,7 @@
 <h2><svg viewBox="0 0 24 24"><path d="m4 16 13-13q1-1 3 1t1 3L8 20l-5 1zM15 5l4 4M4 16l4 4"/></svg>New memory</h2><time id="today"></time>
 
 <textarea aria-label="Your memory" maxlength="500" placeholder="What made you smile today?" required></textarea>
-<small id="length">0 / 500</small>
+<div class="options"><div id="shapes" role="group" aria-label="Fold shape"></div><small id="length">0 / 500</small></div>
 <button class="primary">Fold &amp; Put in Jar</button>
 </div>
 <div id="swatches" role="group" aria-label="Paper color"></div>
@@ -44,5 +75,3 @@
 <dialog id="gallery" aria-label="Poured Out Memories"><h2>Poured Out Memories</h2><div id="grid"></div><footer><button id="clear">Clear &amp; Start Fresh</button><button class="primary" id="returnAll">Put All Back in Jar</button></footer></dialog>
 <dialog id="confirmClear" aria-label="Delete every memory?"><h2>Delete every memory?</h2><p>This permanently clears the jar on this browser.</p><footer><button id="cancel" autofocus>Cancel</button><button id="erase" class="primary">Delete all</button></footer></dialog>
 </body></html>
-
-

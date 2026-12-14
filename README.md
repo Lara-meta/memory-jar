@@ -6,7 +6,7 @@
 
 Open index.html in Chrome or serve this directory from a static web server. No build or dependencies are needed.
 
-Choose a paper color, write a moment, and fold it into the jar. Select the jar to read a random memory. Escape returns it. Empty Jar shows the full collection, newest first. Permanent deletion requires confirmation.
+Choose a fold (lucky star, heart, scroll or slip) and a paper color, write a moment, and fold it into the jar. Select the jar to read a random memory. Escape returns it. Empty Jar shows the full collection, newest first. Permanent deletion requires confirmation.
 
 Day mode starts at 7 AM and evening mode at 7 PM using your device’s local clock. The toggle overrides the schedule until the next switch or page reload.
 
