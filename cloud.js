@@ -23,6 +23,12 @@ function resetLocal() {
   $('#grid').replaceChildren();
   $('#reader article').replaceChildren();
   $('#signed').hidden=true;
+  $('#guestActions').hidden=false;
+  $('#chooseJar').replaceChildren();
+  $('#members').replaceChildren();
+  $('#memberId').textContent='';
+  $('#issued').hidden=true;
+  account.querySelectorAll('input').forEach(field=>field.value='');
   $('#login').hidden=false;
   $('#jars').textContent='My jars';
   $('#confirmClear p').textContent='This permanently clears the jar on this browser.';
@@ -98,15 +104,16 @@ async function choose(id) {
   $('#personal').hidden=!active?.personal;
   $('#manage').hidden=!active || active.personal || !canClear();
   $('#members').replaceChildren();
-  $('#friend').value='';
+  $('#issued').hidden=true;
+  $('#inviteCode').value='';
   $('#chooseJar').value=id;
   if(!$('#manage').hidden) {
-    const members=check(await db.from('mj_members').select('email').eq('jar_id',id));
+    const members=check(await db.from('mj_access').select('member_id').eq('jar_id',id));
     for(const m of members) {
       const remove=document.createElement('button');
-      remove.textContent='Remove access · '+m.email;
+      remove.textContent='Remove access · '+m.member_id.slice(0,8);
       remove.onclick=()=>run(async()=>{
-        check(await db.from('mj_members').delete().eq('jar_id',id).eq('email',m.email));
+        check(await db.from('mj_access').delete().eq('jar_id',id).eq('member_id',m.member_id));
         await choose(id);
       });
       $('#members').append(remove);
@@ -130,19 +137,38 @@ async function start(session) {
   user=session.user;
   $('#login').hidden=true;
   $('#signed').hidden=false;
-  $('#code').value='';
-  $('#verify').hidden=true;
+  $('#guestActions').hidden=true;
+  $('#memberId').textContent=user.id.slice(0,8);
+  $('#password').value='';
   await loadJars();
 }
-$('#sendCode').onclick=()=>run(async()=>{
-  const email=emailAt('#email');
-  check(await db.auth.signInWithOtp({email}));
-  $('#verify').hidden=false;
-  statusText('Enter the code sent to '+email+'.');
-});
-$('#signin').onclick=()=>run(async()=>{
-  const data=check(await db.auth.verifyOtp({email:emailAt('#email'),token:$('#code').value.trim(),type:'email'}));
-  await start(data.session);
+$('#guest').onclick=()=>account.close();
+account.onclose=()=>{
+  for(const id of ['password','newPassword','inviteCode','joinCode']) $('#'+id).value='';
+  $('#issued').hidden=true;
+};
+function strongPassword(field){
+  if(field.value.length<12) throw Error('Use at least 12 characters.');
+  return field.value;
+}
+function authenticate(create){
+  return run(async()=>{
+    const email=emailAt('#email');
+    const password=create?strongPassword($('#password')):$('#password').value;
+    if(!password) throw Error('Enter your password.');
+    statusText(create?'Creating your account…':'Signing in…');
+    const data=check(await (create?db.auth.signUp({email,password}):db.auth.signInWithPassword({email,password})));
+    if(!data.session) throw Error('No session yet. Check your email for confirmation or sign in with an existing account.');
+    await start(data.session);
+  });
+}
+$('#signin').onclick=()=>authenticate(false);
+$('#signup').onclick=()=>authenticate(true);
+$('#password').onkeydown=e=>{if(e.key==='Enter') authenticate(false)};
+$('#changePassword').onclick=()=>run(async()=>{
+  check(await db.auth.updateUser({password:strongPassword($('#newPassword'))}));
+  $('#newPassword').value='';
+  statusText('Password saved.');
 });
 $('#logout').onclick=()=>run(async()=>{
   check(await db.auth.signOut({scope:'local'}));
@@ -157,12 +183,27 @@ $('#createJar').onclick=()=>run(async()=>{
   $('#jarName').value='';
   await loadJars(created.id);
 });
-$('#grant').onclick=()=>run(async()=>{
-  const email=emailAt('#friend');
-  if(email===user.email) throw Error('You already own this jar.');
-  check(await db.from('mj_members').insert({jar_id:active.id,email}));
-  await choose(active.id);
-  statusText('Access granted. Send your friend the website address. No email was sent.');
+$('#issue').onclick=()=>run(async()=>{
+  $('#inviteCode').value=check(await db.rpc('mj_invite',{target:active.id,cancel_only:false}));
+  $('#issued').hidden=false;
+  statusText('Send your friend the website address and this single-use code.');
+});
+$('#copyCode').onclick=async()=>{
+  try {await navigator.clipboard.writeText($('#inviteCode').value); statusText('Code copied.');}
+  catch {$('#inviteCode').select();statusText('Copy the selected code.');}
+};
+$('#cancelInvite').onclick=()=>run(async()=>{
+  check(await db.rpc('mj_invite',{target:active.id,cancel_only:true}));
+  $('#issued').hidden=true;
+  $('#inviteCode').value='';
+  statusText('No unused invitation remains.');
+});
+$('#join').onclick=()=>run(async()=>{
+  const token=$('#joinCode').value.trim();
+  if(!/^[a-f0-9]{32}$/i.test(token)) throw Error('Paste the full invitation code.');
+  const id=check(await db.rpc('mj_join',{token}));
+  $('#joinCode').value='';
+  await loadJars(id);
 });
 $('#importNotes').onclick=()=>run(()=>importPrivate(localNotes()));
 async function importPrivate(list){

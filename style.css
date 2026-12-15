@@ -152,3 +152,9 @@ form .primary:focus-visible{outline-color:#45433b}
 #status{overflow-wrap:anywhere}
 @media(max-width:990px){header{top:11px}main{padding-top:75px}#jars{max-width:107px}nav{gap:6px}}
 @media(max-width:365px){nav button{padding:8px}}
+#account footer{gap:10px;margin:16px 0}
+#account #guestActions{border-top:1px solid var(--line);padding-top:15px}
+#account #guestActions button{font-size:13px;padding:10px}
+#account #manage button{margin-top:10px}
+#account #inviteCode{font:13px monospace}
+#account details{padding-bottom:4px}

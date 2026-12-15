@@ -78,17 +78,24 @@
 <button id="dismiss" aria-label="Close">×</button>
 <h2>My jars</h2>
 <p id="status" role="status">Checking cloud access…</p>
-<button id="backup">Download local notes</button><div id="login" hidden>
-<label>Email<input type="email" id="email" autocomplete="email"></label>
-<button id="sendCode" class="primary">Email me a code</button>
-<div id="verify" hidden><label>Sign-in code<input id="code" inputmode="numeric" autocomplete="one-time-code"></label><button id="signin">Sign in</button></div>
+<div id="login" hidden>
+<label>Email<input type="email" id="email" required autocomplete="username"></label>
+<label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+<p>Use at least 12 characters for a new account. Save your password, as email recovery is unavailable.</p>
+<footer><button id="signin" class="primary">Sign in</button><button id="signup">Create account</button></footer>
 </div>
+<footer id="guestActions"><button id="guest">Continue as guest</button><button id="backup">Download local notes</button></footer>
 <div id="signed" hidden>
 <label>Choose a jar<select id="chooseJar"></select></label>
 <div id="personal" hidden><p>Copy this browser’s notes, including samples, into your private jar. The local copy stays on this device.</p><button id="importNotes">Copy local notes</button><label>Import a Memory Jar backup<input type="file" id="backupFile" accept=".json"></label></div>
-<div id="manage" hidden><p>Friends can read and add memories. Share this site’s address with them and ask them to sign in with the email below.</p>
-<label>Friend’s email<input type="email" id="friend"></label><button id="grant">Grant access</button><div id="members"></div></div>
+<div id="manage" hidden>
+<p>Anyone with the code can read and add memories. Send it privately. It expires in 24 hours or after one use. A new code replaces the previous one.</p>
+<button id="issue">Create invitation code</button>
+<div id="issued" hidden><label>Invitation code<input id="inviteCode" readonly></label><button id="copyCode">Copy code</button></div>
+<button id="cancelInvite">Cancel unused code</button><div id="members"></div></div>
 <details><summary>Create a shared jar</summary><label>Jar name<input maxlength="45" id="jarName"></label><button id="createJar">Create empty jar</button></details>
+<details><summary>Join a shared jar</summary><label>Invitation code<input id="joinCode" autocomplete="off" maxlength="64"></label><button id="join">Join jar</button></details>
+<details><summary>Account</summary><p>Your member ID is <span id="memberId"></span></p><label>Set a new password<input type="password" autocomplete="new-password" id="newPassword"></label><button id="changePassword">Save password</button></details>
 <footer><button id="refresh">Refresh</button><button id="logout">Sign out</button></footer>
 </div>
 </dialog>
