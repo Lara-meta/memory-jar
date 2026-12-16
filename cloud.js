@@ -147,14 +147,10 @@ account.onclose=()=>{
   for(const id of ['password','newPassword','inviteCode','joinCode']) $('#'+id).value='';
   $('#issued').hidden=true;
 };
-function strongPassword(field){
-  if(field.value.length<12) throw Error('Use at least 12 characters.');
-  return field.value;
-}
 function authenticate(create){
   return run(async()=>{
     const email=emailAt('#email');
-    const password=create?strongPassword($('#password')):$('#password').value;
+    const password=$('#password').value;
     if(!password) throw Error('Enter your password.');
     statusText(create?'Creating your account…':'Signing in…');
     const data=check(await (create?db.auth.signUp({email,password}):db.auth.signInWithPassword({email,password})));
@@ -166,7 +162,9 @@ $('#signin').onclick=()=>authenticate(false);
 $('#signup').onclick=()=>authenticate(true);
 $('#password').onkeydown=e=>{if(e.key==='Enter') authenticate(false)};
 $('#changePassword').onclick=()=>run(async()=>{
-  check(await db.auth.updateUser({password:strongPassword($('#newPassword'))}));
+  const password=$('#newPassword').value;
+  if(!password) throw Error('Enter a new password.');
+  check(await db.auth.updateUser({password}));
   $('#newPassword').value='';
   statusText('Password saved.');
 });
